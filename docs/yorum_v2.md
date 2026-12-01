@@ -3,6 +3,45 @@
 Sayılar `docs/sonuclar_v2.md` içinde (`scripts/evaluate_v2.py` ve `scripts/compare_v2.py` üretir,
 her çalıştırmada yeniden yazılır). Bu dosya elle tutulan yorumdur; scriptler dokunmaz.
 
+## Deneme (01.12.2026): Klasik indikatör ailelerinden 8 yeni gösterge — kazanç yok (Linear MEL-20 B)
+
+**Soru.** Kullanıcının indikatör listesinde modelde karşılığı olmayan dört aile yeni bilgi taşıyor mu?
+(1) trend düzgünlüğü (KAMA, ADX), (2) sıkışma (Bollinger / Keltner genişliği, ATR), (3) işaretli hacim ve
+uyumsuzluk (OBV, MFI, RSI uyumsuzluğu), (4) "indikatör takipçisini çekme": manipülatör bireysel yatırımcıyı
+çekmek için MA200 kırılması gibi teknik sinyal üretiyor olabilir.
+
+**Tasarım (sonuçtan önce MEL-20'de).** PU'ya 8 gösterge eklendi, kural modeli değişmedi: `er_20` (KAMA verim
+oranı), `adx_14`, `bbw_ratio_120` (Bollinger genişliği / önceki 120 günün en darı), `atr_range_ratio` (gün içi
+aralık / kapanıştan kapanışa oynaklık), `down_vol_share_10` (düşen günlerin hacim payı), `obv_div_20` (OBV
+eğimi − işaretli verim oranı), `rsi_bear_div` (fiyat 60 günlük zirvede, RSI kendi zirvesinin altında),
+`days_since_ma200_break` (MA200 üstüne çıkıştan beri gün, ≤ 60). Hepsi yalnız geçmiş veriyle; kesme testiyle
+sızıntısız doğrulandı. Aynı dürüst yıllık eğitim, `exp_compare.py` ile eşli bootstrap. Benimseme: Kural + PU'da
+anlamlı artış.
+
+**Sonuç (2017–2026, 123 vaka eşli).**
+
+| Model | AUC ana → deney | Fark [%95 GA] | Yakalama@20 ana → deney | Fark [%95 GA] |
+|---|---|---|---|---|
+| PU | 0,833 → 0,829 | −0,004 [−0,014, +0,006] anlamsız | 0,624 → 0,600 | −0,008 [−0,057, +0,041] anlamsız |
+| Kural + PU | 0,849 → 0,848 | −0,001 [−0,007, +0,004] anlamsız | 0,672 → 0,672 | +0,000 [−0,049, +0,041] anlamsız |
+
+2012–2026'da Kural + PU yakalama 0,712 → 0,723, AUC 0,806 → 0,808 (eşli test yapılmadı, 2017–2026 ana).
+
+**Tek başına göstergeler (betimleme, tasarımda test edilmedi; haftalık AUC, 2017–2026).**
+- Trend düzgünlüğü ve sıkışma tek başına bilgili: verim oranı 0,728, bant genişliği oranı 0,717, ADX 0,701.
+  Modele katkı vermemeleri, bu bilginin mevcut getiri / oynaklık göstergelerinde zaten olduğunu gösteriyor.
+- Hacim yönü beklenenin tersi: vaka haftalarında düşen günlerin hacim payı daha düşük (medyan 0,34 / 0,52,
+  AUC 0,31). Yani yükseliş sırasında bir "dağıtım" izi değil, alım baskısı görülüyor; OBV uyumsuzluğu da
+  zayıf ve ters yönde (AUC 0,45).
+- RSI ayı uyumsuzluğu vaka haftalarında daha sık (%40 / %15, AUC 0,58): fiyat zirvede ama momentum zayıflıyor.
+- "Takipçiyi çekme" hipotezi desteklenmedi: son 60 günde MA200 kırılması vaka haftalarının %43'ünde, diğerlerinin
+  %30'unda; ama sıralama gücü anlamsız (AUC 0,519 [0,460–0,579]).
+
+**Karar.** Eklenmedi; kod geri alındı (yama saklandı). A tabanıyla birlikte yorum: kullanıcının indikatör
+listesindeki bilginin büyük kısmı modelde zaten var. Günlük fiyat ve hacimden yeni bilgi çıkarma alanı büyük
+ölçüde tükendi; literatürde kalan farklı boyut likidite / işlem kalitesi (yüksek–düşükten alış-satış farkı
+tahmini, fiyat–hacim ilişkisi) ve gün içi / AKD verisi.
+
 ## Taban (01.12.2026): "Teknik analizci taraması" modele karşı — klasik indikatörler (Linear MEL-20 A)
 
 **Soru.** Haftalık ilk 20 listesini kullanıcının grafik ekranındaki klasik bir indikatörle yapan biri SPK

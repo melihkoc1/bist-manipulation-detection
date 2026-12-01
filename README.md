@@ -92,6 +92,7 @@ results. Code for failed ideas was not kept; all numbers are in the
 | Conformal "80% of new cases pass this threshold" guarantee | Held in 2017–2021 (76%) but not after 2022 (63%); regime changes break the assumption. Calibrated probabilities beat the base rate slightly but run low, so they are a lower bound only |
 | Timing of KAP news relative to the rise (before / during / none) | No significant difference between alarms with SPK cases and false alarms; pushing news-led alarms down lowered precision |
 | Ranking by a classic technical indicator instead (RSI, MFI, Bollinger %B, ADX, OBV, an "RSI > 70 with 2× volume" screen) | A second baseline, not a model change: each is far better than random (RSI recall 0.58 vs 0.23) but significantly below Rules + PU in AUC; the model leads RSI by 8 points in recall overall and by 20 points after 2022 |
+| 8 features from classic indicator families (KAMA efficiency ratio, ADX, Bollinger squeeze, intraday range, down-day volume, OBV and RSI divergence, MA200 breakout) | No gain (Rules + PU AUC 0.849 → 0.848, recall unchanged): informative alone but already in the model; MA200 breakouts do not separate cases |
 | Excluding the first 60 trading days after an IPO | No change for the main model; the PU model alone over-ranks new IPOs (mostly false alarms) and the rules soften this |
 
 **Takeaway:** with daily price and volume data the model is near its limit. Further gains most

@@ -89,6 +89,7 @@ Kural + PU birleşimi için, 2017–2026.
 | Konformal "yeni vakaların %80'i bu eşiği geçer" güvencesi | 2017–2021'de tuttu (%76), 2022 sonrası tutmadı (%63); rejim değişimi varsayımı bozuyor. Kalibre olasılıklar taban orandan biraz iyi ama düşük; yalnız alt sınır |
 | KAP haberinin yükselişe göre zamanlaması (önce / sırasında / habersiz) | SPK vakası olan alarmlarla boş alarmlar arasında anlamlı fark yok; "haberle başlayan" alarmları geri itmek isabeti düşürdü |
 | Bunun yerine klasik bir teknik indikatörle sıralamak (RSI, MFI, Bollinger %B, ADX, OBV, "RSI > 70 ve hacim 2 katı" taraması) | Model değişikliği değil, ikinci taban: hepsi rastgeleden çok iyi (RSI yakalama 0,58 / 0,23) ama AUC'de Kural + PU'dan anlamlı geride; model RSI'den yakalamada genelde 8, 2022 sonrası 20 puan önde |
+| Klasik indikatör ailelerinden 8 gösterge (KAMA verim oranı, ADX, Bollinger sıkışması, gün içi aralık, düşen gün hacmi, OBV ve RSI uyumsuzluğu, MA200 kırılması) | Kazanç yok (Kural + PU AUC 0,849 → 0,848, yakalama aynı): tek başına bilgili ama modelde zaten var; MA200 kırılması vakaları ayırmıyor |
 | Halka arzın ilk 60 işlem gününü dışarıda bırakmak | Ana modelde değişiklik yok; PU tek başına yeni halka arzları fazla öne çıkarıyor (çoğu boş alarm), kurallar bunu yumuşatıyor |
 
 **Çıkarım:** günlük fiyat ve hacim verisiyle model sınırına yakın. Kalan kazanç büyük olasılıkla
