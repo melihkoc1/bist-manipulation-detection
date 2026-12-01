@@ -3,6 +3,7 @@ import { useT } from "../i18n";
 import { Page } from "../components/Layout";
 import { Dash, Shield, Warn } from "../components/Icons";
 import { Loading } from "../components/ui";
+import { ModelInputs } from "../components/ModelInputs";
 
 const ArrowR = () => (
   <div aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", color: "var(--faint)", flex: "none", width: 36 }}>
@@ -41,7 +42,7 @@ export default function Method() {
           <ArrowR />
           {col(f.L("HAZIRLIK", "PREPARATION"), "1 1 170px", <>
             <div className="node">{f.L("Etiketler", "Labels")}<span>{f.L("SPK'nın belirttiği dönemler", "periods stated by SPK")}</span></div>
-            <div className="node">{f.L("Göstergeler", "Indicators")}<span>{f.L("~60 gösterge, hisse × gün", "~60 features per stock-day")}</span></div>
+            <div className="node">{f.L("Göstergeler", "Indicators")}<span>{f.L("6 kural + 32 gösterge, hisse × gün", "6 rules + 32 inputs per stock-day")}</span></div>
           </>)}
           <ArrowR />
           {col(f.L("MODELLER", "MODELS"), "1 1 150px", <div className="node" style={{ background: "var(--teal-soft)", borderColor: "var(--teal)" }}>{f.L("Kural + PU", "Rules + PU")}<span>{f.L("şüphe skoru", "suspicion score")}</span></div>)}
@@ -58,8 +59,8 @@ export default function Method() {
           {[
             [f.L("Etiketler", "Labels"), f.L("~1.000 SPK bülteni iki formatta ayrıştırılır (eski bültenlerde şirket unvanı hisse koduna çevrilir). Bir hisse-hafta yalnızca SPK'nın açıkça belirttiği dönemdeyse \"pozitif\" sayılır; geri kalan her şey \"bilinmiyor\"dur, temiz değil. Elle kontrolde etiket doğruluğu %94.",
                                              "~1,000 SPK bulletins are parsed in two formats (old ones name companies, which are matched to tickers). A stock-week is \"positive\" only inside a period SPK explicitly states; everything else is \"unknown\", not clean. Label precision on a manual check: 94%.")],
-            [f.L("Göstergeler", "Indicators"), f.L("Endeks üstü getiri, hacim ve halka açık devir oranları, tavan serileri, yükseliş günleri, kapanış konumu ve KAP haber sayıları. Her gösterge yalnızca o güne kadarki veriyle hesaplanır; bu, birim testleriyle denetlenir.",
-                                                   "Excess return, volume and free-float turnover ratios, limit-up streaks, up days, close location and KAP news counts. Every feature uses data up to that day only, checked by unit tests.")],
+            [f.L("Göstergeler", "Indicators"), f.L("Endeks üstü getiri, hacim ve halka açık devir oranları, tavan serileri, yükseliş günleri, kapanış konumu. Her gösterge yalnızca o güne kadarki veriyle hesaplanır; bu, birim testleriyle denetlenir. Tam liste aşağıda.",
+                                                   "Excess return, volume and free-float turnover ratios, limit-up streaks, up days, close location. Every feature uses data up to that day only, checked by unit tests. Full list below.")],
             [f.L("Modeller", "Models"), f.L("Uzman kuralları, Isolation Forest, LightGBM ve PU öğrenme (yalnızca pozitif + etiketsiz veriyle öğrenme) karşılaştırılır. En iyi sonuç, kural ve PU sıralarının eşit ağırlıklı ortalaması.",
                                             "Expert rules, Isolation Forest, LightGBM and PU learning (learning from positive + unlabeled data) are compared. Best: the equal-weight average of the rule and PU ranks.")],
             [f.L("Dürüst değerlendirme", "Honest evaluation"), f.L("Her yıl, yalnızca o yıldan önce bilinen veri ve SPK kararlarıyla eğitilen modelle puanlanır. Vaka bazında bootstrap güven aralıkları, eşli testler ve her metrik için rastgele taban.",
@@ -73,6 +74,8 @@ export default function Method() {
           ))}
         </div>
       </section>
+
+      <ModelInputs />
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))", gap: 20 }}>
         <section className="card" aria-labelledby="rb-h" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 14 }}>
