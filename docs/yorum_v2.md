@@ -3,6 +3,51 @@
 Sayılar `docs/sonuclar_v2.md` içinde (`scripts/evaluate_v2.py` ve `scripts/compare_v2.py` üretir,
 her çalıştırmada yeniden yazılır). Bu dosya elle tutulan yorumdur; scriptler dokunmaz.
 
+## Taban (01.12.2026): "Teknik analizci taraması" modele karşı — klasik indikatörler (Linear MEL-20 A)
+
+**Soru.** Haftalık ilk 20 listesini kullanıcının grafik ekranındaki klasik bir indikatörle yapan biri SPK
+vakalarını Kural + PU kadar yakalar mıydı? Jüri sorusu: "Bunu bir trader ekranıyla da bulamaz mıydınız?"
+Model değişmedi; yalnız değerlendirme.
+
+**Tasarım (sonuçtan önce MEL-20'de).** Fiyat tablosundan, yalnız t gününe kadarki veriyle standart
+parametreler: RSI (14), MFI (14; para akışı = TL hacim), Bollinger %B (20, 2), ADX (14; +DI < −DI ise
+eksi, yani yükseliş trendinin gücü), OBV 20 gün eğimi (20 günlük OBV değişimi / 20 günlük hacim) ve
+basit tarama "RSI > 70 ve hacim > 20 günlük medyanın 2 katı" (işaretliler RSI'ye göre üstte, kalanlar
+rastgele). Haftalık skor = haftadaki en yüksek günlük değer; evren = Kural + PU'nun aynı hafta skorladığı
+hisseler. Ölçüm `evaluate_v2` ve `compare_v2` ile aynı (2017–2026, 125 vaka, eşli vaka bootstrap'i 4.000).
+Betik: `scripts/indicator_screens.py`.
+
+**Sonuç (2017–2026).**
+
+| Sıralama | AUC [%95 GA] | Yakalama@20 (rastgele 0,232) | İlk 10 isabeti | Kural + PU'ya göre AUC farkı | Yakalama farkı |
+|---|---|---|---|---|---|
+| Kural + PU (ana model) | 0,849 [0,820–0,878] | 0,672 | 0,100 | — | — |
+| Kural | 0,812 | 0,648 | 0,071 | | |
+| RSI (14) | 0,797 [0,762–0,828] | 0,576 | 0,093 | −0,053 [−0,073, −0,031] anlamlı | −0,081 [−0,146, −0,016] anlamlı |
+| MFI (14) | 0,763 | 0,576 | 0,072 | −0,087 anlamlı | −0,081 [−0,154, −0,008] anlamlı |
+| OBV 20 gün eğimi | 0,771 | 0,608 | 0,085 | −0,079 anlamlı | −0,065 [−0,138, +0,008] anlamsız |
+| Tarama RSI>70 ve hacim 2× | 0,659 | 0,600 | 0,080 | −0,192 anlamlı | −0,057 [−0,114, +0,000] sınırda |
+| Bollinger %B | 0,702 | 0,568 | 0,037 | −0,146 anlamlı | −0,106 [−0,203, +0,000] sınırda |
+| ADX (14), yükseliş yönlü | 0,738 | 0,400 | 0,078 | −0,112 anlamlı | −0,260 anlamlı |
+| Rastgele | 0,494 | 0,216 | 0,029 | | |
+
+- Her indikatör rastgeleden çok iyi (yakalama +0,19 ile +0,39, hepsi anlamlı): SPK vakalarının büyük kısmı
+  "güçlü yükselen hisse" olduğu için herhangi bir momentum göstergesi onları öne çıkarıyor.
+- Kural + PU her indikatörden AUC'de anlamlı üstün (+0,05 ile +0,19). İlk 20 yakalamasında RSI, MFI ve
+  ADX'e üstünlüğü anlamlı; OBV, Bollinger ve taramaya karşı fark aynı yönde (+6 ile +11 puan) ama anlamlı
+  değil ya da sınırda.
+- Fark son yıllarda büyüyor: 2017–2021'de RSI 0,678 / model 0,733; 2022–2026'da RSI 0,314 / model 0,514
+  (OBV 0,429, Bollinger 0,486). 2022 sonrası yükselişlerin çoğu genel piyasa yükselişi; tek indikatör bunu
+  ayıramıyor, modeldeki endeksten ayrışma ve hacim göstergeleri ayırıyor.
+- Listenin en üstünde RSI modele yakın: ilk 10 isabeti 0,093 / 0,100 (betimleme; anlamlılık testi
+  tasarımda yoktu).
+
+**Yorum.** Dürüst ifade: sinyalin büyük kısmı basit momentumda; bir trader RSI ile sıralasa vakaların
+%58'ini yakalardı (rastgele %23). Modelin katkısı orta düzeyde ama tutarlı: AUC'de her taramadan anlamlı
+iyi, yakalamada 6–26 puan önde ve 2022 sonrası rejimde çok daha dayanıklı. Bu karşılaştırma tezde
+rastgele tabanın yanına ikinci taban olarak konulacak. MEL-20 B (indikatör ailelerinden 8 yeni gösterge
+modele eklenmesi) ayrıca kullanıcı onayına bağlı.
+
 ## Analiz (27.11.2026): KAP haberlerinin alarmlara göre zamanlaması — isabeti boş alarmdan ayırmıyor (Linear MEL-94)
 
 **Soru.** Haber sisteminin ilk adımı. Bir alarmda şirkete ait KAP haberi yükselişten önce mi, yükseliş
